@@ -18,22 +18,23 @@ type DaySteps struct {
 
 func (ds *DaySteps) Parse(datastring string) (err error) {
 	s := strings.Split(datastring, ",")
+	//log.Println(datastring)
 	if len(s) != 2 {
 		return fmt.Errorf("invalid data format")
 	}
 	ds.Steps, err = strconv.Atoi(s[0])
 	if err != nil {
-		return fmt.Errorf("invalid steps value")
+		return fmt.Errorf("invalid steps value! %w", err)
 	}
 	if ds.Steps <= 0 {
-		return fmt.Errorf("invalid steps value")
+		return fmt.Errorf("invalid steps value! %w", err)
 	}
 	ds.Duration, err = time.ParseDuration(s[1])
 	if err != nil {
-		return fmt.Errorf("invalid duration value")
+		return fmt.Errorf("invalid duration value! %w", err)
 	}
 	if ds.Duration <= 0 {
-		return fmt.Errorf("invalid duration value")
+		return fmt.Errorf("invalid duration value! %w", err)
 	}
 	return nil
 }
@@ -48,7 +49,7 @@ func (ds DaySteps) ActionInfo() (string, error) {
 		return "", fmt.Errorf("invalid calories")
 	}
 	if err != nil {
-		return "", fmt.Errorf("invalid data")
+		return "", fmt.Errorf("invalid data! %w", err)
 	}
 	return fmt.Sprintf(`Количество шагов: %d.
 Дистанция составила %.2f км.

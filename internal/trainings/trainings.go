@@ -24,11 +24,11 @@ func (t *Training) Parse(datastring string) (err error) {
 	}
 	t.Steps, err = strconv.Atoi(s[0])
 	if err != nil {
-		return fmt.Errorf("invalid steps value")
+		return fmt.Errorf("invalid steps value! %w", err)
 	}
 	t.Duration, err = time.ParseDuration(s[2])
 	if err != nil {
-		return fmt.Errorf("invalid duration value")
+		return fmt.Errorf("invalid duration value! %w", err)
 	}
 	if t.Steps <= 0 {
 		return fmt.Errorf("ivalid steps value")
@@ -48,12 +48,12 @@ func (t Training) ActionInfo() (string, error) {
 	if t.TrainingType == "Бег" {
 		calories, err = spentenergy.RunningSpentCalories(t.Steps, t.Weight, t.Height, t.Duration)
 		if err != nil {
-			return "", fmt.Errorf("invalid data")
+			return "", fmt.Errorf("invalid data! %w", err)
 		}
 	} else if t.TrainingType == "Ходьба" {
 		calories, err = spentenergy.WalkingSpentCalories(t.Steps, t.Weight, t.Height, t.Duration)
 		if err != nil {
-			return "", fmt.Errorf("invalid data")
+			return "", fmt.Errorf("invalid data! %w", err)
 		}
 	} else {
 		return "", fmt.Errorf("invalid training type")
