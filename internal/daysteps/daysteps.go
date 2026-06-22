@@ -46,7 +46,7 @@ func (ds DaySteps) ActionInfo() (string, error) {
 	}
 	cal, err := spentenergy.WalkingSpentCalories(ds.Steps, ds.Weight, ds.Height, ds.Duration)
 	if cal <= 0 {
-		return "", fmt.Errorf("invalid calories")
+		return "", fmt.Errorf("invalid calories! %w", err)
 	}
 	if err != nil {
 		return "", fmt.Errorf("invalid data! %w", err)
