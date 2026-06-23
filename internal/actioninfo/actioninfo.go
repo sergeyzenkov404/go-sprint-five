@@ -15,10 +15,12 @@ func Info(dataset []string, dp DataParser) {
 		err := dp.Parse(str)
 		if err != nil {
 			log.Println("parsing error: ", err)
+			continue
 		}
 		s, err := dp.ActionInfo()
 		if err != nil {
 			log.Println("info error: ", err)
+			continue
 		}
 		fmt.Println(s)
 	}
